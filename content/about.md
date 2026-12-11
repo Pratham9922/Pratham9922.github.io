@@ -1,4 +1,5 @@
 ---
+photo: ./images/pratham.jpg
 toolkit:
   - label: Languages
     items: Python, C++, C, JavaScript, SQL

@@ -1,13 +1,19 @@
 ---
+import { Image } from 'astro:assets';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import { getAbout } from '../lib/content';
+import { getAbout, getHome } from '../lib/content';
 const about = await getAbout();
 const { Content } = await render(about);
+const { name } = (await getHome()).data;
+const { photo } = about.data;
 ---
 <Base title="About me" page="about" description="Who I am, what I'm building and what I do away from the keyboard.">
   <header class="page-head"><h1>About me</h1></header>
-  <div class="story"><Content /></div>
+  <div class:list={['intro', { photo: !!photo }]}>
+    <div class="story"><Content /></div>
+    {photo && <Image class="portrait" src={photo} alt={`Photo of ${name}`} width={400} height={400} loading="eager" />}
+  </div>
   {about.data.toolkit.length > 0 && (
     <section>
       <h2>What I work with</h2>
@@ -20,6 +26,8 @@ const { Content } = await render(about);
 <style>
   .page-head { margin-bottom: 28px; }
   .story { font-size: 1.1875rem; line-height: 1.6; max-width: 34em; }
+  .intro.photo { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 48px; align-items: start; }
+  .portrait { width: 100%; height: auto; border-radius: 10px; margin-top: 6px; }
   .story :global(p + p) { margin-top: 1.1em; }
   section { margin-top: 64px; padding-top: 36px; border-top: 1px solid var(--line); }
   h2 { font-size: 1.3125rem; margin-bottom: 24px; }
@@ -27,5 +35,9 @@ const { Content } = await render(about);
   dl div { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 32px; }
   dt { color: var(--ink-3); }
   dd { margin: 0; }
-  @media (max-width: 640px) { dl div { grid-template-columns: 1fr; gap: 0; } }
+  @media (max-width: 640px) {
+    .intro.photo { display: flex; flex-direction: column-reverse; gap: 28px; }
+    .portrait { width: 168px; }
+    dl div { grid-template-columns: 1fr; gap: 0; }
+  }
 </style>

@@ -25,7 +25,8 @@ export const collections = {
   }),
   about: defineCollection({
     loader: glob({ base: './content', pattern: 'about.md' }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
+      photo: image().optional(),
       toolkit: z.array(z.object({ label: z.string(), items: z.string() })).default([]),
     }),
   }),
