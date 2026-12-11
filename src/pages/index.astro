@@ -4,11 +4,15 @@ import Base from '../layouts/Base.astro';
 import Poster from '../components/Poster.astro';
 import PostList from '../components/PostList.astro';
 import Tick from '../components/Tick.astro';
-import { getCheckboxes, getHome, getMovies, getPosts, getProjects, url } from '../lib/content';
+import { getHome, getMovies, getPosts, getProjects, getWishlist, url } from '../lib/content';
 
 const home = await getHome();
 const { Content } = await render(home);
-const next = (await getCheckboxes()).filter((c) => !c.data.done).slice(0, 3);
+const wishlist = await getWishlist();
+const wishes = [
+  ...wishlist.filter((c) => !c.data.done).slice(0, 4),
+  ...wishlist.filter((c) => c.data.done).slice(0, 2),
+];
 const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
 const posts = (await getPosts()).slice(0, 2);
 const movies = (await getMovies()).slice(0, 4);
@@ -20,9 +24,9 @@ const movies = (await getMovies()).slice(0, 4);
   </section>
 
   <section>
-    <div class="head"><h2>Next to tick off</h2><a href={url('/checkboxes/')}>All checkboxes</a></div>
+    <div class="head"><h2>Wishlist</h2><a href={url('/wishlist/')}>Full wishlist</a></div>
     <ul class="checks">
-      {next.map((c) => <li><Tick size={22} /><span>{c.data.text}{c.data.sample && <span class="tag">Sample</span>}</span></li>)}
+      {wishes.map((c) => <li class:list={{ done: c.data.done }}><Tick size={22} done={c.data.done} /><span>{c.data.text}</span></li>)}
     </ul>
   </section>
 
@@ -42,7 +46,7 @@ const movies = (await getMovies()).slice(0, 4);
 
   {posts.length > 0 && (
     <section>
-      <div class="head"><h2>Blog</h2><a href={url('/blog/')}>All posts</a></div>
+      <div class="head"><h2>Blogs</h2><a href={url('/blog/')}>All blogs</a></div>
       <PostList posts={posts} />
     </section>
   )}

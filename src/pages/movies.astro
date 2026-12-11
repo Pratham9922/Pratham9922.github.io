@@ -4,7 +4,7 @@ import Poster from '../components/Poster.astro';
 import { getMovies } from '../lib/content';
 const movies = await getMovies();
 ---
-<Base title="Movies" page="movies" description="Movies I'd happily watch again." sample={movies.some((m) => m.data.sample)}>
+<Base title="Movies" page="movies" description="Movies I'd happily watch again.">
   <header class="page-head">
     <h1>Movies</h1>
     <p>The ones I'd happily watch again.</p>

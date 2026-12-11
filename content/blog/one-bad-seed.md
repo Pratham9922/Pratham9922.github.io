@@ -1,8 +1,7 @@
 ---
 title: One bad seed
 description: Four out of five runs looked fine. The fifth is why I no longer trust a single training run.
-date: 2026-08-17
-draft: true
+date: 2026-12-11
 ---
 
 I was testing how often a small driving agent should refresh its *target network*, the frozen copy of itself it learns from. I ran every setting five times, changing only the random seed.

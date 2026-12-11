@@ -1,12 +1,6 @@
 # color: ink, marigold, brick, leaf, sky, rose, paper, black
 # Add `note:` for a line on why you love it.
-# `sample: true` items only show in preview, never on the live site.
 
-- { title: Zero to One, author: Peter Thiel, color: sky, sample: true }
-- { title: "Thinking, Fast and Slow", author: Daniel Kahneman, color: paper, sample: true }
-- { title: Fooled by Randomness, author: Nassim Nicholas Taleb, color: brick, sample: true }
-- { title: The Psychology of Money, author: Morgan Housel, color: leaf, sample: true }
-- { title: "Surely You're Joking, Mr. Feynman!", author: Richard Feynman, color: marigold, sample: true }
-- { title: Sapiens, author: Yuval Noah Harari, color: rose, sample: true }
-- { title: The Three-Body Problem, author: Liu Cixin, color: black, sample: true }
-- { title: Project Hail Mary, author: Andy Weir, color: ink, sample: true }
+- { title: Hyperfocus, author: Chris Bailey, color: brick }
+- { title: Eat That Frog!, author: Brian Tracy, color: leaf }
+- { title: Zero to One, author: Peter Thiel, color: sky }

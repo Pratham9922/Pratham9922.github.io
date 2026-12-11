@@ -1,24 +1,30 @@
 ---
 import Base from '../layouts/Base.astro';
+import Covers from '../components/Covers.astro';
 import Shelf from '../components/Shelf.astro';
 import { getBooks } from '../lib/content';
 const books = await getBooks();
+// A few books face outwards. Once there are more, they turn to show their spines.
+const spines = books.length >= 6;
+const list = spines ? books : books.filter((b) => b.data.note);
 ---
-<Base title="Books" page="books" description="Books I keep recommending." sample={books.some((b) => b.data.sample)}>
+<Base title="Books" page="books" description="Books I keep recommending.">
   <header class="page-head">
     <h1>Books</h1>
     <p>The ones I keep recommending.</p>
   </header>
-  {books.length > 0 ? <Shelf books={books} /> : <p class="muted">List coming soon.</p>}
-  <ul class="list">
-    {books.map(({ id, data: b }) => (
-      <li data-book={id}>
-        <h2>{b.title}</h2>
-        <p class="muted">{b.author}</p>
-        {b.note && <p class="note">{b.note}</p>}
-      </li>
-    ))}
-  </ul>
+  {spines ? <Shelf books={books} /> : <Covers books={books} />}
+  {list.length > 0 && (
+    <ul class="list">
+      {list.map(({ id, data: b }) => (
+        <li data-book={id}>
+          <h2>{b.title}</h2>
+          <p class="muted">{b.author}</p>
+          {b.note && <p class="note">{b.note}</p>}
+        </li>
+      ))}
+    </ul>
+  )}
 </Base>
 <script>
   // Pointing at a title lifts its book off the shelf.

@@ -11,7 +11,6 @@ const list = (name: string) =>
   });
 
 const order = z.number();
-const sample = z.boolean().default(false);
 const color = z.enum(['ink', 'marigold', 'brick', 'leaf', 'sky', 'rose', 'paper', 'black']).default('ink');
 
 export const collections = {
@@ -22,6 +21,12 @@ export const collections = {
       headline: z.string(),
       description: z.string(),
       links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+    }),
+  }),
+  about: defineCollection({
+    loader: glob({ base: './content', pattern: 'about.md' }),
+    schema: z.object({
+      toolkit: z.array(z.object({ label: z.string(), items: z.string() })).default([]),
     }),
   }),
   blog: defineCollection({
@@ -61,11 +66,10 @@ export const collections = {
       ),
     }),
   }),
-  checkboxes: defineCollection({
-    loader: list('checkboxes'),
+  wishlist: defineCollection({
+    loader: list('wishlist'),
     schema: z.object({
       order,
-      sample,
       text: z.string(),
       done: z.boolean().default(false),
       year: z.string().optional(),
@@ -75,14 +79,13 @@ export const collections = {
     loader: list('movies'),
     schema: z.object({
       order,
-      sample,
       color,
       title: z.string(),
       year: z.string(),
       director: z.string(),
       note: z.string().optional(),
       art: z
-        .enum(['orbit', 'nested', 'cymbal', 'steps', 'network', 'sun', 'wave', 'trio', 'dots'])
+        .enum(['orbit', 'nested', 'cymbal', 'steps', 'network', 'sun', 'wave', 'trio', 'dots', 'cube', 'peaks'])
         .default('sun'),
     }),
   }),
@@ -90,7 +93,6 @@ export const collections = {
     loader: list('books'),
     schema: z.object({
       order,
-      sample,
       color,
       title: z.string(),
       author: z.string(),

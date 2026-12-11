@@ -1,27 +1,24 @@
-# done: true ticks the box. `sample: true` items only show in preview,
-# never on the live site. Delete the sample line once an item is really yours.
+# `done: true` ticks the box. `year` is optional.
 
+- text: Learn to swim
+- text: Publish a research paper
+- text: Scale GradPipe to $100 million
+- text: Travel to at least five countries by 28
 - text: Finish my master's thesis
 - text: Graduate from IIT Bombay
   year: "2027"
-- text: Publish a research paper
-  sample: true
-- text: Get GradPipe to 10,000 engineers
-  sample: true
 - text: Run a half marathon
-  sample: true
 - text: See the northern lights
-  sample: true
 
+- text: Start my own startup
+  done: true
+  year: "2025"
 - text: Reproduce a DeepMind paper on my laptop
   done: true
   year: "2026"
 - text: Train a language model from scratch
   done: true
   year: "2026"
-- text: Start a company
-  done: true
-  year: "2025"
 - text: Switch into AI and Data Science
   done: true
   year: "2025"

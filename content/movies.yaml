@@ -1,12 +1,11 @@
 # Each movie gets a poster drawn in code. Pick one of each:
-#   art:   orbit, nested, cymbal, steps, network, sun, wave, trio, dots
+#   art:   orbit, nested, cymbal, steps, network, sun, wave, trio, dots, cube, peaks
 #   color: ink, marigold, brick, leaf, sky, rose, paper, black
 # Add `note:` for a line on why you love it.
-# `sample: true` items only show in preview, never on the live site.
 
-- { title: Interstellar, year: "2014", director: Christopher Nolan, art: orbit, color: black, sample: true }
-- { title: Whiplash, year: "2014", director: Damien Chazelle, art: cymbal, color: marigold, sample: true }
-- { title: 3 Idiots, year: "2009", director: Rajkumar Hirani, art: trio, color: paper, sample: true }
-- { title: Parasite, year: "2019", director: Bong Joon Ho, art: steps, color: leaf, sample: true }
-- { title: The Social Network, year: "2010", director: David Fincher, art: network, color: ink, sample: true }
-- { title: Inception, year: "2010", director: Christopher Nolan, art: nested, color: sky, sample: true }
+- { title: Interstellar, year: "2014", director: Christopher Nolan, art: orbit, color: black }
+- { title: 3 Idiots, year: "2009", director: Rajkumar Hirani, art: trio, color: paper }
+- { title: The Social Network, year: "2010", director: David Fincher, art: network, color: ink }
+- { title: Inception, year: "2010", director: Christopher Nolan, art: nested, color: sky }
+- { title: The Pursuit of Happyness, year: "2006", director: Gabriele Muccino, art: cube, color: marigold }
+- { title: "Uri: The Surgical Strike", year: "2019", director: Aditya Dhar, art: peaks, color: leaf }

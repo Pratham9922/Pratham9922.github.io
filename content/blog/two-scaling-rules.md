@@ -1,8 +1,7 @@
 ---
 title: Two scaling rules that break on small models
 description: I trained 63 tiny language models on a MacBook Air to see whether two well-known results still hold.
-date: 2026-07-22
-draft: true
+date: 2026-12-11
 ---
 
 There are two numbers everyone who trains language models learns early. Show the model about **20 tokens of text per parameter**, and don't worry about **repeating your data up to four times**, because it costs almost nothing.

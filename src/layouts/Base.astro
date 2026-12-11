@@ -2,14 +2,12 @@
 import '@fontsource-variable/schibsted-grotesk/wght.css';
 import '../styles/global.css';
 import Tick from '../components/Tick.astro';
-import { getHome, getNav, url } from '../lib/content';
+import { getHome, nav, url } from '../lib/content';
 
-interface Props { title?: string; description?: string; page?: string; sample?: boolean }
-const { title, description, page, sample = false } = Astro.props;
+interface Props { title?: string; description?: string; page?: string }
+const { title, description, page } = Astro.props;
 
 const home = (await getHome()).data;
-const nav = await getNav();
-const hasBlog = nav.some((item) => item.id === 'blog');
 const pageTitle = title ? `${title} · ${home.name}` : home.name;
 const pageDescription = description ?? home.description;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -27,7 +25,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
-    {hasBlog && <link rel="alternate" type="application/rss+xml" title={`${home.name}'s blog`} href={url('/rss.xml')} />}
+    <link rel="alternate" type="application/rss+xml" title={`${home.name}'s blog`} href={url('/rss.xml')} />
     <script is:inline>
       try {
         const saved = localStorage.getItem('theme');
@@ -72,7 +70,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
                 const id = link.dataset.nav;
                 if (seen.includes(id)) tick.classList.add('done');
                 else if (link.getAttribute('aria-current')) {
-                  tick.classList.add('draw');
+                  if (document.visibilityState === 'visible') tick.classList.add('draw');
                   seen.push(id);
                 }
               }
@@ -83,18 +81,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </div>
         <ul class="elsewhere on-wide">
           {home.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          {hasBlog && <li><a href={url('/rss.xml')}>RSS</a></li>}
+          <li><a href={url('/rss.xml')}>RSS</a></li>
         </ul>
       </header>
 
       <main id="main">
-        {sample && <p class="sample-note">Preview only: this page has placeholder entries that won't appear on the live site.</p>}
         <slot />
       </main>
 
       <ul class="elsewhere on-narrow">
         {home.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-        {hasBlog && <li><a href={url('/rss.xml')}>RSS</a></li>}
+        <li><a href={url('/rss.xml')}>RSS</a></li>
       </ul>
     </div>
     <script is:inline>

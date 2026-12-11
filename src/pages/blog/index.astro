@@ -4,9 +4,9 @@ import PostList from '../../components/PostList.astro';
 import { getPosts } from '../../lib/content';
 const posts = await getPosts();
 ---
-<Base title="Blog" page="blog" description="Things I tested, and what surprised me.">
+<Base title="Blogs" page="blog" description="Things I tested, and what surprised me.">
   <header class="page-head">
-    <h1>Blog</h1>
+    <h1>Blogs</h1>
     <p>Things I tested, and what surprised me.</p>
   </header>
   {posts.length > 0 ? <PostList posts={posts} /> : <p class="muted">No posts yet.</p>}

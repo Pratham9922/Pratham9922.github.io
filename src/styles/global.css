@@ -118,7 +118,7 @@ nav a:hover .box { stroke: var(--pen); }
 @media (prefers-reduced-motion: no-preference) {
   .tick.draw .mark {
     stroke-dasharray: 1.2;
-    animation: draw 0.45s cubic-bezier(0.6, 0, 0.2, 1) var(--delay, 0.15s) backwards;
+    animation: draw 0.45s cubic-bezier(0.6, 0, 0.2, 1) 0.15s backwards;
   }
   @keyframes draw {
     from { stroke-dashoffset: 1.2; opacity: 0; }
@@ -133,7 +133,6 @@ nav a:hover .box { stroke: var(--pen); }
 .page-head { margin-bottom: 56px; }
 .page-head h1 { font-size: clamp(2.125rem, 5vw, 2.75rem); letter-spacing: -0.025em; line-height: 1.1; }
 .page-head p { margin-top: 14px; color: var(--ink-2); font-size: 1.1875rem; line-height: 1.5; max-width: 34em; }
-.sample-note { margin-bottom: 32px; padding: 10px 14px; background: var(--wash); border-radius: 8px; font-size: 0.9375rem; color: var(--ink-2); }
 .muted { color: var(--ink-2); }
 .date { color: var(--ink-3); font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .tag { font-size: 0.8125rem; color: var(--ink-3); background: var(--wash); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
@@ -152,15 +151,15 @@ nav a:hover .box { stroke: var(--pen); }
 .checks { display: grid; gap: 18px; }
 .checks li { display: flex; gap: 16px; align-items: baseline; font-size: 1.1875rem; line-height: 1.4; }
 .checks .tick { align-self: flex-start; margin-top: 1px; }
+.checks li.done { color: var(--ink-2); }
 .checks .date { margin-left: auto; padding-left: 16px; }
-.checks .tag { margin-left: 10px; vertical-align: 2px; font-size: 0.75rem; }
 
 @media (max-width: 860px) {
   .shell { display: block; padding: 0 24px; max-width: 720px; }
   .rail { position: static; height: auto; padding: 28px 0 0; display: block; }
   .rail-top { margin-bottom: 18px; }
   nav { border-block: 1px solid var(--line); padding: 12px 0; }
-  nav ul { grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 12px; }
+  nav ul { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 12px; }
   nav a { font-size: 0.9375rem; gap: 8px; padding: 6px 0; }
   .all-done { margin-top: 14px; }
   .on-wide { display: none; }
@@ -169,6 +168,7 @@ nav a:hover .box { stroke: var(--pen); }
   .page-head { margin-bottom: 40px; }
 }
 @media (max-width: 520px) {
+  nav ul { grid-template-columns: repeat(3, auto); }
   .posts a { grid-template-columns: 1fr; padding: 20px 0; }
   .posts .date { order: 3; }
 }

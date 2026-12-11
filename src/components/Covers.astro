@@ -1,0 +1,40 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { colors } from '../lib/colors';
+interface Props { books: CollectionEntry<'books'>[] }
+const { books } = Astro.props;
+---
+<ul class="covers">
+  {books.map(({ data: book }) => {
+    const { bg, fg, pop } = colors[book.color];
+    return (
+      <li class="cover" style={`--bg:${bg};--fg:${fg};--pop:${pop}`}>
+        <h2>{book.title}</h2>
+        <p>{book.author}</p>
+      </li>
+    );
+  })}
+</ul>
+<style>
+  .covers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; align-items: end; border-bottom: 2px solid var(--ink); padding: 0 12px; }
+  .cover {
+    container-type: inline-size;
+    aspect-ratio: 2 / 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 12% 10% 10% 18%;
+    background: linear-gradient(90deg, rgb(0 0 0 / 0.16) 0 6%, rgb(255 255 255 / 0.14) 6% 7%, transparent 7%), var(--bg);
+    color: var(--fg);
+    border-radius: 2px 6px 0 0;
+  }
+  h2 { font-size: clamp(1rem, 14.5cqi, 1.75rem); line-height: 1.08; letter-spacing: -0.02em; }
+  h2::after { content: ''; display: block; width: 34px; height: 6px; margin-top: 18px; background: var(--pop); }
+  p { font-size: clamp(0.75rem, 7.5cqi, 0.9375rem); line-height: 1.3; }
+  @media (max-width: 520px) {
+    .covers { gap: 12px; padding: 0 4px; }
+    .cover { padding: 14% 6% 10% 15%; }
+    h2 { font-size: 0.8125rem; line-height: 1.2; letter-spacing: -0.01em; }
+    h2::after { width: 22px; height: 4px; margin-top: 10px; }
+  }
+</style>
