@@ -1,0 +1,8 @@
+---
+interface Props { done?: boolean; size?: number }
+const { done = false, size = 18 } = Astro.props;
+---
+<svg class:list={['tick', { done }]} width={size} height={size} viewBox="0 0 22 22" fill="none" aria-hidden="true">
+  <rect class="box" x="1.5" y="5.5" width="15" height="15" rx="3.5"></rect>
+  <path class="mark" pathLength="1" d="M5.4 12.4c1.5 1.2 2.7 2.6 3.5 4.2C11.3 11.2 14.9 6.2 20 2.2"></path>
+</svg>

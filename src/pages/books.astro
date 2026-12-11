@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Shelf from '../components/Shelf.astro';
+import { getBooks } from '../lib/content';
+const books = await getBooks();
+---
+<Base title="Books" page="books" description="Books I keep recommending." sample={books.some((b) => b.data.sample)}>
+  <header class="page-head">
+    <h1>Books</h1>
+    <p>The ones I keep recommending.</p>
+  </header>
+  {books.length > 0 ? <Shelf books={books} /> : <p class="muted">List coming soon.</p>}
+  <ul class="list">
+    {books.map(({ id, data: b }) => (
+      <li data-book={id}>
+        <h2>{b.title}</h2>
+        <p class="muted">{b.author}</p>
+        {b.note && <p class="note">{b.note}</p>}
+      </li>
+    ))}
+  </ul>
+</Base>
+<script>
+  // Pointing at a title lifts its book off the shelf.
+  for (const row of document.querySelectorAll<HTMLElement>('.list [data-book]')) {
+    const spine = document.querySelector(`.spine[data-book="${row.dataset.book}"]`);
+    row.addEventListener('pointerenter', () => spine?.classList.add('lift'));
+    row.addEventListener('pointerleave', () => spine?.classList.remove('lift'));
+  }
+</script>
+<style>
+  .list { margin-top: 40px; }
+  .list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; padding: 15px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 1.0625rem; font-weight: 550; letter-spacing: -0.01em; line-height: 1.45; }
+  .muted { font-size: 0.9375rem; }
+  .note { grid-column: 1 / -1; color: var(--ink-2); max-width: 36em; }
+  @media (max-width: 520px) { .list li { grid-template-columns: 1fr; } }
+</style>

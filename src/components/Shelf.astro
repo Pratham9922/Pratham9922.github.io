@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { colors } from '../lib/colors';
+interface Props { books: CollectionEntry<'books'>[] }
+const { books } = Astro.props;
+const widths = [44, 52, 40, 56, 46, 42, 50, 40];
+const heights = [232, 250, 218, 244, 262, 206, 238, 224];
+---
+<div class="shelf" aria-hidden="true">
+  {books.map((book, i) => {
+    const { bg, fg, pop } = colors[book.data.color];
+    const height = Math.max(heights[i % 8], book.data.title.length * 7.2 + 56);
+    return (
+      <div class="spine" data-book={book.id} style={`--bg:${bg};--fg:${fg};--pop:${pop};flex-basis:${widths[i % 8]}px;max-width:${widths[i % 8] * 1.5}px;height:${height}px`}>
+        <span>{book.data.title}</span>
+      </div>
+    );
+  })}
+</div>
+<style>
+  .shelf { display: flex; align-items: flex-end; gap: 3px; border-bottom: 2px solid var(--ink); overflow-x: auto; padding-top: 14px; scrollbar-width: none; }
+  .spine {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    background: var(--bg);
+    color: var(--fg);
+    border-radius: 3px 3px 0 0;
+    padding: 18px 0;
+    position: relative;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 9%, transparent);
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .spine::after { content: ''; position: absolute; inset: auto 0 18px; height: 5px; background: var(--pop); }
+  .spine span { writing-mode: vertical-rl; margin: 0 auto auto; font-weight: 600; font-size: 0.9375rem; line-height: 1; white-space: nowrap; }
+  .spine:hover, .spine.lift { transform: translateY(-12px); }
+  @media (prefers-reduced-motion: reduce) { .spine { transition: none; } }
+</style>

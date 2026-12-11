@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import { getMovies } from '../lib/content';
+const movies = await getMovies();
+---
+<Base title="Movies" page="movies" description="Movies I'd happily watch again." sample={movies.some((m) => m.data.sample)}>
+  <header class="page-head">
+    <h1>Movies</h1>
+    <p>The ones I'd happily watch again.</p>
+  </header>
+  {movies.length === 0 && <p class="muted">List coming soon.</p>}
+  <ul class="grid">
+    {movies.map(({ data: m }) => (
+      <li>
+        <Poster art={m.art} color={m.color} />
+        <h2>{m.title}</h2>
+        <p class="muted">{m.director}, {m.year}</p>
+        {m.note && <p class="note">{m.note}</p>}
+      </li>
+    ))}
+  </ul>
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px 28px; }
+  h2 { font-size: 1.0625rem; margin-top: 16px; letter-spacing: -0.01em; }
+  .muted { font-size: 0.9375rem; margin-top: 2px; }
+  .note { font-size: 0.9375rem; line-height: 1.5; margin-top: 8px; }
+  @media (max-width: 520px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; } }
+</style>

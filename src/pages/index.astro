@@ -1,0 +1,74 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Poster from '../components/Poster.astro';
+import PostList from '../components/PostList.astro';
+import Tick from '../components/Tick.astro';
+import { getCheckboxes, getHome, getMovies, getPosts, getProjects, url } from '../lib/content';
+
+const home = await getHome();
+const { Content } = await render(home);
+const next = (await getCheckboxes()).filter((c) => !c.data.done).slice(0, 3);
+const projects = (await getProjects()).filter((p) => p.data.featured).slice(0, 3);
+const posts = (await getPosts()).slice(0, 2);
+const movies = (await getMovies()).slice(0, 4);
+---
+<Base page="home">
+  <section class="hero">
+    <h1>{home.data.headline}</h1>
+    <div class="intro"><Content /></div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Next to tick off</h2><a href={url('/checkboxes/')}>All checkboxes</a></div>
+    <ul class="checks">
+      {next.map((c) => <li><Tick size={22} /><span>{c.data.text}{c.data.sample && <span class="tag">Sample</span>}</span></li>)}
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><h2>Projects</h2><a href={url('/projects/')}>All projects</a></div>
+    <ul class="posts">
+      {projects.map((p) => (
+        <li>
+          <a href={p.data.link}>
+            <h3>{p.data.title}</h3><span class="date">{p.data.date}</span>
+            <p>{p.data.text}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {posts.length > 0 && (
+    <section>
+      <div class="head"><h2>Blog</h2><a href={url('/blog/')}>All posts</a></div>
+      <PostList posts={posts} />
+    </section>
+  )}
+
+  {movies.length > 0 && (
+    <section>
+      <div class="head"><h2>Movies</h2><a href={url('/movies/')}>All movies</a></div>
+      <ul class="strip">
+        {movies.map((m) => <li><Poster art={m.data.art} color={m.data.color} /><span>{m.data.title}</span></li>)}
+      </ul>
+    </section>
+  )}
+</Base>
+<style>
+  section + section { margin-top: 88px; }
+  h1 { font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; margin-top: -0.12em; }
+  .intro { margin-top: 28px; font-size: 1.25rem; line-height: 1.5; color: var(--ink-2); max-width: 33em; }
+  .intro :global(a) { color: var(--ink); }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 22px; }
+  h2 { font-size: 1.3125rem; }
+  .head a { font-size: 0.9375rem; color: var(--ink-3); text-decoration: none; }
+  .head a:hover { color: var(--pen); }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .strip span { display: block; margin-top: 10px; font-size: 0.9375rem; line-height: 1.35; }
+  @media (max-width: 520px) {
+    section + section { margin-top: 68px; }
+    .strip { grid-template-columns: repeat(2, 1fr); row-gap: 26px; }
+  }
+</style>

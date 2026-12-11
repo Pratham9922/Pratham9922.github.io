@@ -1,0 +1,59 @@
+- section: Work
+  items:
+    - role: Co-founder
+      place: GradPipe
+      link: https://gradpipe.com
+      date: Nov 2025 to now
+      text: GradPipe scores engineers on real code instead of keywords. I built the engine that reads a resume and up to 50 GitHub repositories per person and turns them into a map of skills. It has scored more than 2,000 engineers from 90+ campuses and companies.
+    - role: Founding engineer intern
+      place: Demandion AI
+      date: Feb to Apr 2026
+      text: Built the first version of Quantalyze, which reads earnings calls from 200+ Nifty companies and scores what management said, what changed, and which questions they dodged.
+    - role: Summer intern
+      place: FinMechanics
+      date: May to Jul 2025
+      text: Built two AI tools for a company that makes software for banks. One turns plain-English requests into report code. The other answers questions from 25+ product manuals.
+
+- section: Research
+  items:
+    - role: Master's thesis
+      place: IIT Bombay
+      date: 2026 to now
+      text: Teaching PARAM, an Indian multilingual language model, from several specialist models at once. With Prof. Ganesh Ramakrishnan.
+    - role: Text-to-speech alignment
+      place: IIT Bombay
+      date: Jan to May 2026
+      text: Speech models sometimes lose their place in a sentence and jump backwards. I added guidance that cut those jumps by more than 80%. With Prof. Ganesh Ramakrishnan.
+    - role: Bachelor's thesis
+      place: IIT Bombay
+      date: Jul 2025 to May 2026
+      text: Forecasting how the market prices risk in NIFTY options, using 917,000 contracts over 1,318 trading days. With Prof. Puja Padhi.
+
+- section: Teaching and community
+  items:
+    - role: Teaching assistant, EC 101
+      place: IIT Bombay
+      date: Aug to Dec 2025
+    - role: Mentor, Winter in Data Science
+      place: Analytics Club, IIT Bombay
+      date: Dec 2023 to Jan 2024
+      text: Guided 25+ students through pricing options with deep learning.
+    - role: Events coordinator
+      place: Techfest, IIT Bombay
+      date: Jul to Dec 2023
+
+- section: Awards
+  items:
+    - role: Second of 250+ teams
+      place: SustAInify hackathon
+      date: "2024"
+    - role: Top 10 of 200+ teams
+      place: AlgoNinja
+      date: "2023"
+
+- section: Education
+  items:
+    - role: Dual degree, Economics and AI & Data Science
+      place: IIT Bombay
+      date: 2022 to 2027
+      text: Earned one of seven seats to move into AI and Data Science.

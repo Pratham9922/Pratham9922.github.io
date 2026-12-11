@@ -1,0 +1,101 @@
+---
+// Small charts drawn from each project's published results.
+interface Props { name: 'chinchilla' | 'kvcache' | 'dqn' }
+const { name } = Astro.props;
+
+// Chinchilla: best tokens-per-parameter at each compute budget (results.json)
+const ratio = [
+  { x: 24, v: 146, c: '10¹⁵' },
+  { x: 92, v: 116, c: '3×10¹⁵' },
+  { x: 168, v: 31, c: '10¹⁶' },
+  { x: 236, v: 25, c: '3×10¹⁶' },
+].map((p) => ({ ...p, y: 128 - (p.v / 150) * 100 }));
+const ratioLine = ratio.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join('');
+
+// MiniLLM: decoding speed (benchmarks/results/inference_bench.json)
+const speed = [
+  { label: 'Recomputing everything', v: 13.5 },
+  { label: 'With a KV cache', v: 30.2 },
+];
+
+// DQN: score mean and spread over five seeds (RESULTS.md)
+const score = [
+  { x: 34, steps: 1, mean: 30.5, sd: 12.5 },
+  { x: 98, steps: 20, mean: 44, sd: 4.5 },
+  { x: 162, steps: 100, mean: 28.8, sd: 22.1 },
+  { x: 226, steps: 500, mean: -3.6, sd: 76.2 },
+];
+const sy = (v: number) => 76 - v * 0.72;
+const num = (v: number) => String(v).replace('-', '−');
+---
+<figure class="chart">
+  {name === 'chinchilla' && (
+    <Fragment>
+      <svg viewBox="0 0 260 156" role="img" aria-label="Best tokens per parameter at four compute budgets: 146, 116, 31 and 25. Chinchilla's figure is 20.">
+        <line class="rule" x1="10" x2="250" y1={128 - (20 / 150) * 100} y2={128 - (20 / 150) * 100} />
+        <text x="10" y="132">Chinchilla's 20</text>
+        <path class="line" d={ratioLine} />
+        <text class="strong" x={ratio[0].x} y={ratio[0].y - 11} text-anchor="middle">146</text>
+        <text class="strong" x={ratio[3].x} y={ratio[3].y - 11} text-anchor="middle">25</text>
+        {ratio.map((p) => (
+          <g class="pt">
+            <circle class="hit" cx={p.x} cy={p.y} r="18" />
+            <circle class="dot" cx={p.x} cy={p.y} r="4.5" />
+            <text class="tip" x="250" y="16" text-anchor="end">{p.v} tokens at {p.c}</text>
+          </g>
+        ))}
+        <text x="10" y="152">10¹⁵ operations</text>
+        <text x="250" y="152" text-anchor="end">3×10¹⁶</text>
+      </svg>
+      <figcaption>Best tokens per parameter, by compute</figcaption>
+    </Fragment>
+  )}
+  {name === 'kvcache' && (
+    <Fragment>
+      <svg viewBox="0 0 260 112" role="img" aria-label="Generation speed: 13.5 tokens per second recomputing everything, 30.2 with a KV cache.">
+        {speed.map((s, i) => {
+          const y = 12 + i * 52;
+          const w = (s.v / 30.2) * 212;
+          return (
+            <g class="pt">
+              <text x="10" y={y + 2}>{s.label}</text>
+              <path class="bar" d={`M10 ${y + 12}h${w - 4}a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4h-${w - 4}z`} />
+              <text class="strong" x={w + 18} y={y + 24.5}>{s.v}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <figcaption>Tokens generated per second</figcaption>
+    </Fragment>
+  )}
+  {name === 'dqn' && (
+    <Fragment>
+      <svg viewBox="0 0 260 164" role="img" aria-label="Average score and spread by steps between target refreshes. 1 step: 30.5 plus or minus 12.5. 20 steps: 44 plus or minus 4.5. 100 steps: 28.8 plus or minus 22.1. 500 steps: minus 3.6 plus or minus 76.2.">
+        <line class="rule" x1="10" x2="250" y1={sy(0)} y2={sy(0)} />
+        {score.map((s) => (
+          <g class="pt">
+            <rect class="hit" x={s.x - 28} y="14" width="56" height="128" />
+            <line class="line" x1={s.x} x2={s.x} y1={sy(s.mean + s.sd)} y2={sy(s.mean - s.sd)} />
+            <circle class="dot" cx={s.x} cy={sy(s.mean)} r="4.5" />
+            <text x={s.x} y="156" text-anchor="middle">{s.steps}</text>
+            <text class="tip" x="10" y="10">{num(s.mean)} ± {s.sd}</text>
+          </g>
+        ))}
+      </svg>
+      <figcaption>Score over five runs, by steps between refreshes</figcaption>
+    </Fragment>
+  )}
+</figure>
+<style>
+  svg { width: 100%; height: auto; overflow: visible; }
+  text { font: 500 11.5px var(--sans); fill: var(--ink-3); }
+  .strong { font-weight: 650; font-size: 13px; fill: var(--ink); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .line { fill: none; stroke: var(--pen); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .dot { fill: var(--pen); stroke: var(--paper); stroke-width: 2; }
+  .bar { fill: var(--pen); }
+  .hit { fill: transparent; }
+  .tip { opacity: 0; fill: var(--ink); transition: opacity 0.12s; pointer-events: none; }
+  .pt:hover .tip { opacity: 1; }
+  figcaption { margin-top: 10px; padding-left: 10px; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-2); }
+</style>

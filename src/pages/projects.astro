@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectChart from '../components/ProjectChart.astro';
+import { getProjects } from '../lib/content';
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const rest = projects.filter((p) => !p.data.featured);
+---
+<Base title="Projects" page="projects" description="Language models, reinforcement learning and other things I've built.">
+  <header class="page-head">
+    <h1>Projects</h1>
+    <p>Most of these started with a result I wanted to see for myself.</p>
+  </header>
+
+  {featured.map(({ data: p }) => (
+    <article class:list={{ wide: !p.chart }}>
+      <div>
+        <h2>{p.link ? <a href={p.link}>{p.title}</a> : p.title}</h2>
+        <p class="date">{p.date}</p>
+        <p class="text">{p.text}</p>
+      </div>
+      {p.chart && <ProjectChart name={p.chart} />}
+    </article>
+  ))}
+
+  {rest.length > 0 && (
+    <section>
+      <h2>Earlier work</h2>
+      <ul class="posts">
+        {rest.map(({ data: p }) => (
+          <li><a href={p.link}><h3>{p.title}</h3><span class="date">{p.date}</span><p>{p.text}</p></a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+<style>
+  article { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 48px; align-items: center; padding: 44px 0; border-top: 1px solid var(--line); }
+  article.wide { grid-template-columns: 1fr; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+  h2 a { text-decoration: none; }
+  .date { margin-top: 4px; }
+  .text { margin-top: 14px; color: var(--ink-2); }
+  section { margin-top: 24px; padding-top: 44px; border-top: 1px solid var(--line); }
+  section h2 { font-size: 1.3125rem; margin-bottom: 22px; }
+  @media (max-width: 640px) {
+    article { grid-template-columns: 1fr; gap: 28px; padding: 36px 0; }
+    article :global(.chart) { max-width: 320px; }
+  }
+</style>

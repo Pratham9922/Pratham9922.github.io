@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { getExperience } from '../lib/content';
+const sections = await getExperience();
+---
+<Base title="Experience" page="experience" description="Where I've worked, what I've researched and who I've taught.">
+  <header class="page-head">
+    <h1>Experience</h1>
+    <p>Where I've worked, what I've researched and who I've taught.</p>
+  </header>
+  {sections.map(({ data: s }) => (
+    <section>
+      <h2>{s.section}</h2>
+      {s.items.map((item) => (
+        <div class="entry">
+          <p class="date">{item.date}</p>
+          <div>
+            <h3>{item.role}<span class="place">{item.link ? <a href={item.link}>{item.place}</a> : item.place}</span></h3>
+            {item.text && <p class="text">{item.text}</p>}
+          </div>
+        </div>
+      ))}
+    </section>
+  ))}
+</Base>
+<style>
+  section { border-top: 1px solid var(--line); padding: 36px 0 44px; }
+  h2 { font-size: 1.3125rem; margin-bottom: 26px; }
+  .entry { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: 32px; }
+  .entry + .entry { margin-top: 30px; }
+  .entry .date { padding-top: 2px; line-height: 1.5; }
+  h3 { font-size: 1.0625rem; line-height: 1.45; letter-spacing: -0.005em; }
+  .place { display: block; font-weight: 400; color: var(--ink-2); }
+  .text { margin-top: 8px; color: var(--ink-2); }
+  @media (max-width: 640px) {
+    .entry { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>

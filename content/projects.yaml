@@ -1,0 +1,33 @@
+# Projects with `featured: true` get a large row (and a chart, if one exists).
+# The rest go in the short list underneath.
+
+- title: Chinchilla at laptop scale
+  date: "2026"
+  featured: true
+  chart: chinchilla
+  text: A famous DeepMind result says the best language models see about 20 tokens of training text for every parameter. I trained 63 small models on one MacBook Air to see if that holds below 50 million parameters. It doesn't.
+  link: https://github.com/Pratham9922/chinchilla-laptop-scaling
+
+- title: MiniLLM
+  date: "2026"
+  featured: true
+  chart: kvcache
+  text: A language model written from scratch in PyTorch, including the tokenizer, training loop and fast inference. The 23.5-million-parameter version trained in an hour and a half and writes coherent short stories.
+  link: https://github.com/Pratham9922/minillm-from-scratch
+
+- title: What keeps a self-driving agent stable
+  date: "2025–26"
+  featured: true
+  chart: dqn
+  text: Fifty training runs of a small driving agent, changing one setting at a time. The biggest factor was how often it refreshed its own targets. Wait too long and one run in five fell apart.
+  link: https://github.com/Pratham9922/Self-Driving-Car-RL
+
+- title: Spotting skin cancer in photos
+  date: "2023"
+  text: A classifier for seven kinds of skin lesion that shows which part of the photo it looked at.
+  link: https://github.com/Pratham9922/GC-23-Multiclass-medical-image-classification-HAM1000
+
+- title: Credit risk grades
+  date: "2024"
+  text: Sorts 42,000 loan applicants into four risk grades, with a small web app on top.
+  link: https://github.com/Pratham9922/Credit-Risk-Modelling
